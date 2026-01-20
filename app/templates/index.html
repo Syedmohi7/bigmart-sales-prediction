@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Big Mart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<section class="hero">
+
+    <!-- BRAND -->
+    <div class="top-heading">
+        <h1>THE BIG MART</h1
+        <span class="tagline">Smart Sales Prediction</span>
+    </div>
+
+    <!-- CTA BUTTON -->
+    <div class="center-content" id="centerBtn"
+         {% if prediction_text %}style="display:none"{% endif %}>
+        <button id="openCardBtn">Start Prediction</button>
+    </div>
+
+    <!-- FLOATING CARD -->
+    <div class="card {% if prediction_text %}show{% endif %}" id="productCard">
+
+        <h2>Product Details</h2>
+        <p class="sub-text">Enter product & outlet information</p>
+
+        <form method="POST" action="/predict">
+
+            <div class="form-group">
+                <label>Item MRP</label>
+                <input type="number" step="0.01" name="item_mrp"
+                       placeholder="e.g. 249.99" required>
+            </div>
+
+            <div class="form-group">
+                <label>Item Fat Content</label>
+                <select name="fat_content" required>
+                    <option value="Low Fat">Low Fat</option>
+                    <option value="Regular">Regular</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Item Type</label>
+                <select name="item_type" required>
+                    <option>Dairy</option>
+                    <option>Soft Drinks</option>
+                    <option>Meat</option>
+                    <option>Fruits and Vegetables</option>
+                    <option>Household</option>
+                    <option>Baking Goods</option>
+                    <option>Snack Foods</option>
+                    <option>Frozen Foods</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Outlet Location</label>
+                <select name="outlet_location" required>
+                    <option>Tier 1</option>
+                    <option>Tier 2</option>
+                    <option>Tier 3</option>
+                </select>
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Predict Sales
+            </button>
+
+        </form>
+
+        <!-- RESULT -->
+        {% if prediction_text %}
+        <div class="result-box">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+<script>
+    const btn = document.getElementById("openCardBtn");
+    const card = document.getElementById("productCard");
+    const centerBtn = document.getElementById("centerBtn");
+
+    if (btn) {
+        btn.addEventListener("click", () => {
+            card.classList.add("show");
+            centerBtn.style.display = "none";
+        });
+    }
+</script>
+
+</body>
+</html>
