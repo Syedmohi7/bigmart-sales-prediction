@@ -164,7 +164,7 @@ http://127.0.0.1:5000
 
 ## 🧑‍💻 Author
 
-**Syed Jeelani**
+**Syed Mohiuddin Jeelani Jaffri**
 🎓 BE – Computer Science (Data Science)
 💼 Aspiring Data Scientist / ML Engineer
 
